@@ -1,0 +1,1954 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project Swachh — Civic Sanitation & Smart Waste Management (Badanpur & Sakti Nagar)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --emerald-950: #052e16;
+      --emerald-900: #064e3b;
+      --emerald-800: #065f46;
+      --emerald-700: #047857;
+      --emerald-600: #059669;
+      --emerald-500: #10b981;
+      --emerald-100: #d1fae5;
+      --emerald-50: #ecfdf5;
+
+      --slate-900: #0f172a;
+      --slate-800: #1e293b;
+      --slate-700: #334155;
+      --slate-600: #475569;
+      --slate-500: #64748b;
+      --slate-300: #cbd5e1;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+      --slate-50: #f8fafc;
+      --white: #ffffff;
+
+      --red-600: #dc2626;
+      --red-100: #fee2e2;
+      --amber-600: #d97706;
+      --amber-100: #fef3c7;
+      --blue-600: #2563eb;
+      --blue-100: #dbeafe;
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-xl: 20px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 6px 18px rgba(15, 23, 42, 0.07);
+      --shadow-lg: 0 14px 32px rgba(6, 78, 59, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--slate-50);
+      color: var(--slate-900);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    @media (min-width: 640px) {
+      .container {
+        padding: 0 24px;
+      }
+    }
+
+    /* Top Navigation */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--slate-200);
+    }
+
+    .topbar-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--slate-900);
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--emerald-700), var(--emerald-500));
+      color: var(--white);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 18px;
+      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.25);
+    }
+
+    .brand-title {
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .brand-sub {
+      font-size: 11.5px;
+      color: var(--slate-600);
+      font-weight: 500;
+    }
+
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .mode-switch {
+      display: inline-flex;
+      background: var(--slate-100);
+      border: 1px solid var(--slate-200);
+      padding: 3px;
+      border-radius: 10px;
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--slate-600);
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 13px;
+      padding: 6px 12px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .mode-btn.active {
+      background: var(--emerald-700);
+      color: var(--white);
+      box-shadow: 0 2px 6px rgba(4, 120, 87, 0.25);
+    }
+
+    .lang-btn, .points-pill {
+      border: 1px solid var(--slate-200);
+      background: var(--white);
+      color: var(--slate-800);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 12.5px;
+      padding: 7px 11px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.18s ease;
+    }
+
+    .lang-btn:hover {
+      border-color: var(--emerald-500);
+      background: var(--emerald-50);
+    }
+
+    .points-pill {
+      background: var(--emerald-50);
+      border-color: var(--emerald-200, #a7f3d0);
+      color: var(--emerald-800);
+    }
+
+    /* Hero Section */
+    .hero {
+      margin-top: 18px;
+      background: linear-gradient(125deg, var(--emerald-900) 0%, var(--emerald-700) 58%, var(--emerald-600) 100%);
+      color: var(--white);
+      border-radius: var(--radius-xl);
+      padding: 24px;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      overflow: hidden;
+    }
+
+    @media (min-width: 768px) {
+      .hero {
+        padding: 32px;
+      }
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    @media (min-width: 960px) {
+      .hero-grid {
+        grid-template-columns: 1.4fr 1fr;
+      }
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      font-size: clamp(24px, 3.6vw, 36px);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 14.5px;
+      max-width: 620px;
+    }
+
+    .hero-kpis {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .kpi-card {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      backdrop-filter: blur(6px);
+    }
+
+    .kpi-val {
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1.15;
+    }
+
+    .kpi-label {
+      font-size: 11.5px;
+      color: rgba(255, 255, 255, 0.85);
+      margin-top: 3px;
+    }
+
+    /* Quick Action Bar */
+    .quick-actions {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin: 18px 0 24px;
+    }
+
+    @media (min-width: 768px) {
+      .quick-actions {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .qa-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      text-align: left;
+      cursor: pointer;
+      font-family: inherit;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.18s ease;
+    }
+
+    .qa-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--emerald-500);
+      box-shadow: var(--shadow-md);
+    }
+
+    .qa-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--emerald-50);
+      color: var(--emerald-700);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 17px;
+      flex-shrink: 0;
+    }
+
+    .qa-title {
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--slate-900);
+    }
+
+    .qa-desc {
+      font-size: 11.5px;
+      color: var(--slate-500);
+    }
+
+    /* Section & Card Layout */
+    .section-block {
+      margin-bottom: 28px;
+      scroll-margin-top: 84px;
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--slate-900);
+      letter-spacing: -0.015em;
+    }
+
+    .section-subtitle {
+      font-size: 13px;
+      color: var(--slate-600);
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 960px) {
+      .grid-2 {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    /* Buttons & Inputs */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      border: none;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 13.5px;
+      padding: 9px 14px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .btn-primary {
+      background: var(--emerald-700);
+      color: var(--white);
+    }
+
+    .btn-primary:hover {
+      background: var(--emerald-800);
+    }
+
+    .btn-secondary {
+      background: var(--slate-100);
+      color: var(--slate-800);
+      border: 1px solid var(--slate-200);
+    }
+
+    .btn-secondary:hover {
+      background: var(--slate-200);
+    }
+
+    .btn-outline-emerald {
+      background: var(--emerald-50);
+      color: var(--emerald-800);
+      border: 1px solid #a7f3d0;
+    }
+
+    .btn-outline-emerald:hover {
+      background: var(--emerald-100);
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 12px;
+    }
+
+    input[type="text"],
+    select,
+    textarea {
+      width: 100%;
+      border: 1px solid var(--slate-300);
+      border-radius: var(--radius-sm);
+      padding: 9px 12px;
+      font-family: inherit;
+      font-size: 13.5px;
+      color: var(--slate-900);
+      background: var(--white);
+    }
+
+    input[type="text"]:focus,
+    select:focus,
+    textarea:focus {
+      outline: 2px solid var(--emerald-500);
+      border-color: var(--emerald-600);
+    }
+
+    label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--slate-700);
+      margin-bottom: 5px;
+    }
+
+    /* AI Waste Classifier */
+    .preset-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin: 10px 0 14px;
+    }
+
+    .chip {
+      border: 1px solid var(--slate-200);
+      background: var(--slate-50);
+      color: var(--slate-700);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chip:hover, .chip.active {
+      background: var(--emerald-700);
+      color: var(--white);
+      border-color: var(--emerald-700);
+    }
+
+    .upload-drop {
+      border: 1.5px dashed var(--slate-300);
+      background: var(--slate-50);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .classifier-result {
+      border-radius: var(--radius-md);
+      padding: 16px;
+      border: 1px solid var(--slate-200);
+      background: var(--slate-50);
+    }
+
+    .cat-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .cat-wet { background: #dcfce7; color: #166534; }
+    .cat-dry { background: #dbeafe; color: #1e40af; }
+    .cat-ewaste { background: #ede9fe; color: #5b21b6; }
+    .cat-hazardous { background: #fee2e2; color: #991b1b; }
+
+    .do-dont-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    @media (min-width: 540px) {
+      .do-dont-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .do-box, .dont-box {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 12.5px;
+    }
+
+    .do-box {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+    }
+
+    .dont-box {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+    }
+
+    /* Interactive Map */
+    .map-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .map-canvas {
+      position: relative;
+      height: 360px;
+      border-radius: var(--radius-md);
+      background:
+        radial-gradient(circle at 22% 28%, rgba(16, 185, 129, 0.14), transparent 36%),
+        radial-gradient(circle at 78% 70%, rgba(5, 150, 105, 0.12), transparent 40%),
+        linear-gradient(to right, rgba(148, 163, 184, 0.16) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.16) 1px, transparent 1px),
+        #eef6f2;
+      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px, 100% 100%;
+      border: 1px solid var(--slate-200);
+      overflow: hidden;
+    }
+
+    .road-label {
+      position: absolute;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--slate-600);
+      background: rgba(255, 255, 255, 0.85);
+      padding: 2px 7px;
+      border-radius: 999px;
+      border: 1px solid var(--slate-200);
+      pointer-events: none;
+    }
+
+    .route-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .map-pin {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      border: 2.5px solid var(--white);
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--white);
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.25);
+      transition: transform 0.16s ease;
+      z-index: 5;
+      white-space: nowrap;
+    }
+
+    .map-pin:hover, .map-pin.selected {
+      transform: translate(-50%, -50%) scale(1.1);
+      z-index: 10;
+    }
+
+    .pin-critical { background: var(--red-600); }
+    .pin-moderate { background: var(--amber-600); }
+    .pin-cleared { background: var(--emerald-600); }
+    .pin-dropoff { background: var(--blue-600); }
+
+    .fill-bar {
+      height: 8px;
+      background: var(--slate-200);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+
+    .fill-bar > span {
+      display: block;
+      height: 100%;
+      border-radius: 999px;
+    }
+
+    /* Complaint Tracker & Timeline */
+    .complaint-card {
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      background: var(--white);
+      margin-bottom: 12px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    .st-submitted { background: #fef3c7; color: #92400e; }
+    .st-assigned { background: #dbeafe; color: #1e40af; }
+    .st-enroute { background: #e0e7ff; color: #3730a3; }
+    .st-resolved { background: #dcfce7; color: #166534; }
+
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin: 12px 0;
+    }
+
+    .tl-step {
+      text-align: center;
+      padding: 6px 4px;
+      border-radius: 7px;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--slate-100);
+      color: var(--slate-500);
+      border: 1px solid var(--slate-200);
+    }
+
+    .tl-step.done {
+      background: var(--emerald-50);
+      color: var(--emerald-800);
+      border-color: #a7f3d0;
+    }
+
+    .proof-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .proof-box {
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      font-size: 11.5px;
+      border: 1px solid var(--slate-200);
+      background: var(--slate-50);
+    }
+
+    /* Rewards & Leaderboard */
+    .reward-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .reward-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .reward-card {
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      background: var(--white);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .badge-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .badge-item {
+      background: var(--emerald-50);
+      color: var(--emerald-900);
+      border: 1px solid #a7f3d0;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--slate-200);
+    }
+
+    th {
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--slate-500);
+      background: var(--slate-50);
+    }
+
+    /* Authority Analytics Bars */
+    .bar-chart {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 8px;
+      height: 170px;
+      padding: 14px 8px 6px;
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+    }
+
+    .bar-col {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      height: 100%;
+      justify-content: flex-end;
+      gap: 5px;
+    }
+
+    .bar-stack {
+      width: 100%;
+      max-width: 34px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      border-radius: 6px 6px 0 0;
+      overflow: hidden;
+    }
+
+    .bar-wet { background: var(--emerald-600); }
+    .bar-dry { background: var(--blue-600); }
+
+    .bar-day {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--slate-600);
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 60;
+      background: var(--slate-900);
+      color: var(--white);
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      transform: translateY(24px);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      max-width: 360px;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    footer {
+      margin-top: 36px;
+      padding: 20px 0 32px;
+      border-top: 1px solid var(--slate-200);
+      font-size: 12.5px;
+      color: var(--slate-600);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand" id="top">
+        <div class="brand-mark">S</div>
+        <div>
+          <div class="brand-title" data-i18n="appName">Project Swachh</div>
+          <div class="brand-sub" data-i18n="appSub">Badanpur &amp; Sakti Nagar • Civic Sanitation</div>
+        </div>
+      </a>
+
+      <div class="nav-controls">
+        <div class="mode-switch" role="tablist" aria-label="Portal Mode">
+          <button class="mode-btn active" id="tabCitizen" onclick="switchView('citizen')" data-i18n="citizenPortal">Citizen Portal</button>
+          <button class="mode-btn" id="tabAuthority" onclick="switchView('authority')" data-i18n="authorityDash">Authority Dashboard</button>
+        </div>
+
+        <button class="lang-btn" id="langToggle" onclick="toggleLanguage()">
+          <span>🌐</span>
+          <span id="langLabel">हिंदी</span>
+        </button>
+
+        <div class="points-pill" title="Swachh Eco-Points Balance">
+          <span>🌿</span>
+          <span id="headerPoints">240</span>
+          <span data-i18n="ptsShort">Pts</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-grid">
+        <div>
+          <div class="hero-badge">
+            <span>●</span>
+            <span data-i18n="heroBadge">Ward 42 Live Civic Sanitation • Badanpur, Sakti Nagar &amp; Rampur</span>
+          </div>
+          <h1 data-i18n="heroTitle">Cleaner Markets, Timely Pickups &amp; Shared Civic Pride</h1>
+          <p data-i18n="heroDesc">
+            Classify household and market waste accurately, report overflowing bins or missed pickups with live tracking, earn Eco-Points, and coordinate rapid sanitation dispatch across Badanpur and Sakti Nagar.
+          </p>
+        </div>
+
+        <div class="hero-kpis">
+          <div class="kpi-card">
+            <div class="kpi-val" id="kpiCleanScore">84%</div>
+            <div class="kpi-label" data-i18n="kpiClean">Colony Cleanliness Index</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-val" id="kpiPickup">91%</div>
+            <div class="kpi-label" data-i18n="kpiPickup">On-Time Morning Pickups</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-val" id="kpiSegregation">76%</div>
+            <div class="kpi-label" data-i18n="kpiSeg">Source Segregation Rate</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-val" id="kpiActiveHotspots">3</div>
+            <div class="kpi-label" data-i18n="kpiHotspots">Active Priority Hotspots</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Action Bar -->
+    <div class="quick-actions">
+      <button class="qa-btn" onclick="jumpTo('classifierSection')">
+        <div class="qa-icon">♻</div>
+        <div>
+          <div class="qa-title" data-i18n="qaClassify">Classify Waste</div>
+          <div class="qa-desc" data-i18n="qaClassifySub">Wet, Dry, E-Waste &amp; Hazardous</div>
+        </div>
+      </button>
+
+      <button class="qa-btn" onclick="jumpTo('complaintSection')">
+        <div class="qa-icon">📍</div>
+        <div>
+          <div class="qa-title" data-i18n="qaReport">Report Garbage</div>
+          <div class="qa-desc" data-i18n="qaReportSub">Geotagged photo complaint</div>
+        </div>
+      </button>
+
+      <button class="qa-btn" onclick="jumpTo('trackerSection')">
+        <div class="qa-icon">🛰</div>
+        <div>
+          <div class="qa-title" data-i18n="qaTrack">Track Complaint</div>
+          <div class="qa-desc" data-i18n="qaTrackSub">Live crew &amp; cleanup status</div>
+        </div>
+      </button>
+
+      <button class="qa-btn" onclick="jumpTo('rewardsSection')">
+        <div class="qa-icon">🏅</div>
+        <div>
+          <div class="qa-title" data-i18n="qaRewards">View Rewards</div>
+          <div class="qa-desc" data-i18n="qaRewardsSub">Eco-Points &amp; local vouchers</div>
+        </div>
+      </button>
+    </div>
+
+    <!-- CITIZEN PORTAL VIEW -->
+    <div id="citizenView">
+      <!-- Row 1: AI Waste Classifier + Interactive Hotspot & Route Map -->
+      <div class="grid-2 section-block">
+        <!-- AI Waste Classifier -->
+        <section class="card" id="classifierSection">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title" data-i18n="clsTitle">AI Waste Classifier</h2>
+              <p class="section-subtitle" data-i18n="clsSub">Search an item, select a sample photo, or upload an image (+15 Eco-Points per check)</p>
+            </div>
+          </div>
+
+          <label for="wasteSearchInput" data-i18n="clsSearchLabel">Search Waste Item or Material</label>
+          <div style="display:flex; gap:8px;">
+            <input type="text" id="wasteSearchInput" placeholder="e.g., vegetable peels, milk pouch, battery, charger..." oninput="classifyFromSearch()" />
+            <button class="btn btn-primary" onclick="classifyFromSearch(true)" data-i18n="clsBtn">Classify</button>
+          </div>
+
+          <div class="preset-chips" id="presetChips"></div>
+
+          <div class="upload-drop">
+            <div>
+              <div style="font-size:12.5px; font-weight:700;" data-i18n="uploadLabel">Upload Waste Photo (Simulated Local Vision)</div>
+              <div style="font-size:11.5px; color:var(--slate-500);" id="uploadedFileName" data-i18n="uploadHint">JPG/PNG supported • Instant bin &amp; safety advice</div>
+            </div>
+            <label class="btn btn-secondary btn-sm" style="margin:0; cursor:pointer;">
+              <span data-i18n="choosePhoto">Choose Photo</span>
+              <input type="file" id="wastePhotoInput" accept="image/*" style="display:none;" onchange="handleWastePhotoUpload(event)" />
+            </label>
+          </div>
+
+          <div class="classifier-result" id="classifierResult"></div>
+        </section>
+
+        <!-- Interactive Hotspot & Route Map -->
+        <section class="card" id="mapSection">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title" data-i18n="mapTitle">Badanpur &amp; Sakti Nagar Hotspot Map</h2>
+              <p class="section-subtitle" data-i18n="mapSub">Click any pin to inspect bin fill levels or toggle the optimized collection route</p>
+            </div>
+            <button class="btn btn-outline-emerald btn-sm" id="routeToggleBtn" onclick="toggleRouteOverlay()">
+              🚛 <span data-i18n="toggleRoute">Optimized Route: ON</span>
+            </button>
+          </div>
+
+          <div class="map-toolbar">
+            <div style="display:flex; flex-wrap:wrap; gap:6px;">
+              <button class="chip active" data-layer="all" onclick="setMapLayer('all', this)" data-i18n="layerAll">All Pins</button>
+              <button class="chip" data-layer="critical" onclick="setMapLayer('critical', this)" data-i18n="layerCritical">Critical</button>
+              <button class="chip" data-layer="moderate" onclick="setMapLayer('moderate', this)" data-i18n="layerModerate">Moderate</button>
+              <button class="chip" data-layer="dropoff" onclick="setMapLayer('dropoff', this)" data-i18n="layerDropoff">Recycling Drop-Off</button>
+            </div>
+          </div>
+
+          <div class="map-canvas" id="hotspotMap">
+            <span class="road-label" style="top:12px; left:14px;">Sakti Nagar Sabzi Mandi</span>
+            <span class="road-label" style="top:12px; right:14px;">Badanpur Main Rd</span>
+            <span class="road-label" style="bottom:12px; left:14px;">Sakti Nagar Colony</span>
+            <span class="road-label" style="bottom:12px; right:14px;">Rampur Link Rd</span>
+
+            <svg class="route-svg" id="routeSvg" viewBox="0 0 100 100" preserveAspectRatio="none">
+              <polyline
+                fill="none"
+                stroke="#047857"
+                stroke-width="1.35"
+                stroke-dasharray="2.4 1.6"
+                points="22,26 52,22 76,38 64,68 34,74"
+              />
+            </svg>
+          </div>
+
+          <div id="selectedPinDetails" style="margin-top:12px; padding:12px; border-radius:10px; background:var(--slate-50); border:1px solid var(--slate-200);"></div>
+        </section>
+      </div>
+
+      <!-- Row 2: Geotagged Complaint Form + Live Complaint Tracker -->
+      <div class="grid-2 section-block">
+        <!-- Submit Complaint -->
+        <section class="card" id="complaintSection">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title" data-i18n="cmpTitle">Report Garbage or Missed Pickup</h2>
+              <p class="section-subtitle" data-i18n="cmpSub">Geotagged submission earns +25 Eco-Points and alerts Ward 42 supervisors</p>
+            </div>
+          </div>
+
+          <form onsubmit="submitComplaint(event)">
+            <div style="margin-bottom:12px;">
+              <label for="cmpLocality" data-i18n="cmpLocLabel">Locality / Landmark (Badanpur &amp; Sakti Nagar)</label>
+              <select id="cmpLocality" onchange="updateGeoTag()">
+                <option value="Sakti Nagar Sabzi Mandi — Gate 2">Sakti Nagar Sabzi Mandi — Gate 2</option>
+                <option value="Badanpur Main Road — Near Transformer Chowk">Badanpur Main Road — Near Transformer Chowk</option>
+                <option value="Sakti Nagar Block A — Lane 4">Sakti Nagar Block A — Lane 4</option>
+                <option value="Badanpur East — Near Community Hall">Badanpur East — Near Community Hall</option>
+                <option value="Rampur Chowk — E-Waste &amp; Plastic Drop Point">Rampur Chowk — E-Waste &amp; Plastic Drop Point</option>
+              </select>
+              <div style="font-size:11.5px; color:var(--emerald-800); margin-top:4px; font-weight:600;" id="geoTagDisplay">
+                📍 GPS Tag: 23.1684° N, 79.9339° E • Ward 42 Verified
+              </div>
+            </div>
+
+            <div style="margin-bottom:12px;">
+              <label for="cmpIssueType" data-i18n="cmpTypeLabel">Issue Category</label>
+              <select id="cmpIssueType">
+                <option value="Overflowing Bin">Overflowing Bin</option>
+                <option value="Missed Morning Collection">Missed Morning Collection</option>
+                <option value="Open Street Dumping">Open Street Dumping</option>
+                <option value="Market Wet Waste Spill">Market Wet Waste Spill</option>
+              </select>
+            </div>
+
+            <div style="margin-bottom:12px;">
+              <label for="cmpPhotoInput" data-i18n="cmpPhotoLabel">Attach Site Photo</label>
+              <input type="file" id="cmpPhotoInput" accept="image/*" style="font-size:12.5px;" />
+            </div>
+
+            <div style="margin-bottom:14px;">
+              <label for="cmpDesc" data-i18n="cmpDescLabel">Details &amp; Landmark Notes</label>
+              <textarea id="cmpDesc" rows="2" placeholder="Describe pile size, shop row, or missed timing..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width:100%;" data-i18n="cmpSubmit">
+              Submit Geotagged Complaint (+25 Pts)
+            </button>
+          </form>
+        </section>
+
+        <!-- Live Complaint Tracker -->
+        <section class="card" id="trackerSection">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title" data-i18n="trkTitle">Live Complaint &amp; Cleanup Tracker</h2>
+              <p class="section-subtitle" data-i18n="trkSub">Real-time stages: Submitted → Assigned → Crew En Route → Resolved</p>
+            </div>
+          </div>
+
+          <div id="complaintList" style="max-height:460px; overflow-y:auto; padding-right:4px;"></div>
+        </section>
+      </div>
+
+      <!-- Row 3: Recycling Reward System, Badges & Colony Leaderboard -->
+      <section class="card section-block" id="rewardsSection">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title" data-i18n="rewTitle">Recycling Reward System &amp; Colony Leaderboard</h2>
+            <p class="section-subtitle" data-i18n="rewSub">Earn Swachh Eco-Points for source segregation, valid reports, and recycling drop-offs</p>
+          </div>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <button class="btn btn-outline-emerald btn-sm" onclick="logRecyclingDropoff()">
+              +30 Pts • <span data-i18n="logDropoff">Log Recycling Drop-Off</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="reward-grid" style="margin-bottom:18px;">
+          <div class="reward-card">
+            <div>
+              <div style="font-size:12px; font-weight:700; color:var(--emerald-700);">120 PTS</div>
+              <div style="font-weight:800; font-size:15px; margin-top:2px;">Sakti Nagar Kirana &amp; Sabzi Voucher</div>
+              <div style="font-size:12px; color:var(--slate-600); margin-top:4px;">₹30 instant discount at partner local grocery &amp; produce stalls.</div>
+            </div>
+            <button class="btn btn-primary btn-sm" onclick="redeemReward(120, 'Sakti Nagar Kirana Voucher')">Redeem Voucher</button>
+          </div>
+
+          <div class="reward-card">
+            <div>
+              <div style="font-size:12px; font-weight:700; color:var(--emerald-700);">180 PTS</div>
+              <div style="font-weight:800; font-size:15px; margin-top:2px;">Twin-Bin &amp; Jute Bag Eco-Kit</div>
+              <div style="font-size:12px; color:var(--slate-600); margin-top:4px;">Color-coded home segregation kit + reusable cloth bags from Ward 42 center.</div>
+            </div>
+            <button class="btn btn-primary btn-sm" onclick="redeemReward(180, 'Twin-Bin & Jute Eco-Kit')">Redeem Kit</button>
+          </div>
+
+          <div class="reward-card">
+            <div>
+              <div style="font-size:12px; font-weight:700; color:var(--emerald-700);">250 PTS</div>
+              <div style="font-weight:800; font-size:15px; margin-top:2px;">Municipal Water / Property Rebate Pass</div>
+              <div style="font-size:12px; color:var(--slate-600); margin-top:4px;">₹75 civic utility credit token for verified high-segregation households.</div>
+            </div>
+            <button class="btn btn-primary btn-sm" onclick="redeemReward(250, 'Civic Utility Rebate Pass')">Redeem Pass</button>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <h3 style="font-size:14.5px; font-weight:800; margin-bottom:6px;" data-i18n="badgesTitle">Earned Civic Badges</h3>
+            <p style="font-size:12px; color:var(--slate-500);">Unlocked through consistent segregation and community reporting.</p>
+            <div class="badge-list" id="badgesContainer"></div>
+            <div id="redeemedCodesBox" style="margin-top:12px; font-size:12px; color:var(--slate-700);"></div>
+          </div>
+
+          <div>
+            <h3 style="font-size:14.5px; font-weight:800; margin-bottom:8px;" data-i18n="lbTitle">Colony &amp; Market Cleanliness Leaderboard</h3>
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Colony / Zone</th>
+                  <th>Segregation</th>
+                  <th>Eco-Points</th>
+                </tr>
+              </thead>
+              <tbody id="leaderboardBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- AUTHORITY & CREW DASHBOARD VIEW -->
+    <div id="authorityView" style="display:none;">
+      <div class="grid-2 section-block">
+        <!-- Live Operations & Complaint Triage -->
+        <section class="card">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title" data-i18n="authTriageTitle">Live Complaint Triage &amp; Crew Dispatch</h2>
+              <p class="section-subtitle" data-i18n="authTriageSub">Assign collection vans and advance status—changes sync directly to Citizen Tracker</p>
+            </div>
+          </div>
+          <div id="authorityComplaintList"></div>
+        </section>
+
+        <!-- Route Optimization & Analytics -->
+        <div style="display:flex; flex-direction:column; gap:20px;">
+          <section class="card">
+            <div class="section-header">
+              <div>
+                <h2 class="section-title" data-i18n="routeOptTitle">Collection Route Optimizer</h2>
+                <p class="section-subtitle" data-i18n="routeOptSub">Prioritizes overflowing bins &amp; market peak windows in Badanpur &amp; Sakti Nagar</p>
+              </div>
+              <button class="btn btn-primary btn-sm" onclick="reoptimizeRoute()" data-i18n="reoptBtn">Re-Optimize Sequence</button>
+            </div>
+
+            <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:12px;">
+              <div style="background:var(--emerald-50); padding:10px; border-radius:10px; border:1px solid #a7f3d0;">
+                <div style="font-size:16px; font-weight:800; color:var(--emerald-900);" id="routeTimeSaved">38 mins</div>
+                <div style="font-size:11px; color:var(--emerald-800);">Est. Time Saved</div>
+              </div>
+              <div style="background:var(--slate-50); padding:10px; border-radius:10px; border:1px solid var(--slate-200);">
+                <div style="font-size:16px; font-weight:800;" id="routeFuelSaved">14.2%</div>
+                <div style="font-size:11px; color:var(--slate-600);">Fuel Reduction</div>
+              </div>
+              <div style="background:var(--slate-50); padding:10px; border-radius:10px; border:1px solid var(--slate-200);">
+                <div style="font-size:16px; font-weight:800;">11.4 km</div>
+                <div style="font-size:11px; color:var(--slate-600);">Optimized Loop</div>
+              </div>
+            </div>
+
+            <div id="routeSequenceList"></div>
+          </section>
+
+          <section class="card">
+            <div class="section-header">
+              <div>
+                <h2 class="section-title" data-i18n="analyticsTitle">7-Day Waste Collection Analytics (Tonnes)</h2>
+                <p class="section-subtitle"><span style="color:var(--emerald-700); font-weight:700;">■ Wet/Organic</span> &nbsp; <span style="color:var(--blue-600); font-weight:700;">■ Dry/Recyclable</span></p>
+              </div>
+            </div>
+            <div class="bar-chart" id="wasteBarChart"></div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <strong>Project Swachh</strong> • Smart Civic Sanitation &amp; Waste Segregation Platform for Badanpur, Sakti Nagar &amp; Surrounding Colonies.
+    </div>
+  </footer>
+
+  <div class="toast" id="toastBox" role="status" aria-live="polite"></div>
+
+  <script>
+    const state = {
+      lang: 'en',
+      view: 'citizen',
+      points: 240,
+      showRoute: true,
+      mapLayer: 'all',
+      selectedPinId: 'hs-1',
+      redeemedVouchers: [],
+      badges: [
+        '🌱 Early Segregator',
+        '📍 Ward 42 Watchdog',
+        '♻ Zero-Polythene Ally'
+      ],
+      hotspots: [
+        {
+          id: 'hs-1',
+          name: 'Sakti Nagar Sabzi Mandi — Gate 2',
+          hiName: 'सक्ती नगर सब्जी मंडी — गेट 2',
+          type: 'critical',
+          layer: 'critical',
+          fill: 92,
+          x: 22,
+          y: 26,
+          pickupWindow: '06:00 AM & 05:30 PM',
+          note: 'High vegetable & fruit crate waste during morning/evening market rush.'
+        },
+        {
+          id: 'hs-2',
+          name: 'Badanpur Main Road — Transformer Chowk',
+          hiName: 'बदनपुर मुख्य मार्ग — ट्रांसफार्मर चौक',
+          type: 'critical',
+          layer: 'critical',
+          fill: 86,
+          x: 52,
+          y: 22,
+          pickupWindow: '06:45 AM Daily',
+          note: 'Mixed roadside dumping near commercial stalls; priority tipper stop.'
+        },
+        {
+          id: 'hs-3',
+          name: 'Sakti Nagar Block A — Lane 4',
+          hiName: 'सक्ती नगर ब्लॉक A — गली 4',
+          type: 'moderate',
+          layer: 'moderate',
+          fill: 64,
+          x: 34,
+          y: 74,
+          pickupWindow: '07:15 AM Daily',
+          note: 'Residential bin at 64% capacity; wet/dry separation improving.'
+        },
+        {
+          id: 'hs-4',
+          name: 'Badanpur East — Community Hall',
+          hiName: 'बदनपुर पूर्व — सामुदायिक भवन',
+          type: 'cleared',
+          layer: 'moderate',
+          fill: 24,
+          x: 76,
+          y: 38,
+          pickupWindow: '07:00 AM Daily',
+          note: 'Cleared by Crew #MP20-G14; sanitized and ready for afternoon cycle.'
+        },
+        {
+          id: 'hs-5',
+          name: 'Rampur Chowk — E-Waste & Plastic Booth',
+          hiName: 'रामपुर चौक — ई-कचरा एवं प्लास्टिक केंद्र',
+          type: 'dropoff',
+          layer: 'dropoff',
+          fill: 41,
+          x: 64,
+          y: 68,
+          pickupWindow: '08:00 AM – 08:00 PM',
+          note: 'Authorized drop-off booth for dry recyclables, chargers, and batteries.'
+        }
+      ],
+      complaints: [
+        {
+          id: 'SW-4092',
+          locality: 'Sakti Nagar Sabzi Mandi — Gate 2',
+          issue: 'Overflowing Bin',
+          desc: 'Produce crates and wet leaves spilling onto market lane after morning auction.',
+          gps: '23.1691° N, 79.9345° E',
+          status: 'Crew En Route',
+          crew: 'Swachh Van #MP20-G14',
+          eta: '14 mins',
+          beforeProof: 'Overflowing green/blue bins + loose vegetable waste near Gate 2.',
+          afterProof: 'Pending cleanup verification from Crew #MP20-G14.',
+          authorityNote: 'Heavy-duty compactor dispatched via Sakti Nagar market corridor.'
+        },
+        {
+          id: 'SW-4088',
+          locality: 'Badanpur Main Road — Near Transformer Chowk',
+          issue: 'Open Street Dumping',
+          desc: 'Unsegregated bags left beside roadside divider overnight.',
+          gps: '23.1678° N, 79.9362° E',
+          status: 'Assigned',
+          crew: 'Tipper #MP20-T03',
+          eta: '35 mins',
+          beforeProof: '8 household bags and cardboard boxes stacked by divider.',
+          afterProof: 'Scheduled after Gate 2 mandi clearance.',
+          authorityNote: 'Assigned to Zone B night/morning sweep crew.'
+        },
+        {
+          id: 'SW-4075',
+          locality: 'Badanpur East — Near Community Hall',
+          issue: 'Missed Morning Collection',
+          desc: 'Lane auto-tipper skipped inner cul-de-sac at 7 AM.',
+          gps: '23.1665° N, 79.9380° E',
+          status: 'Resolved',
+          crew: 'Swachh Van #MP20-G14',
+          eta: 'Completed',
+          beforeProof: 'Uncollected residential bins along east lane.',
+          afterProof: 'Verified clean at 09:20 AM • Geo-photo logged & bin sanitized.',
+          authorityNote: 'Resolved and route timing updated for east lane residents.'
+        }
+      ],
+      leaderboard: [
+        { rank: 1, name: 'Sakti Nagar Block A', seg: '84%', pts: 1480 },
+        { rank: 2, name: 'Badanpur East Residency', seg: '79%', pts: 1320 },
+        { rank: 3, name: 'Rampur Link Enclave', seg: '75%', pts: 1190 },
+        { rank: 4, name: 'Badanpur Main Market', seg: '68%', pts: 1045 }
+      ],
+      routeStops: [
+        { stop: 1, loc: 'Sakti Nagar Sabzi Mandi — Gate 2', priority: 'Critical (92%)', window: '06:00 AM' },
+        { stop: 2, loc: 'Badanpur Main Road — Transformer Chowk', priority: 'Critical (86%)', window: '06:35 AM' },
+        { stop: 3, loc: 'Sakti Nagar Block A — Lane 4', priority: 'Moderate (64%)', window: '07:10 AM' },
+        { stop: 4, loc: 'Rampur Chowk — E-Waste & Plastic Booth', priority: 'Drop-Off (41%)', window: '07:45 AM' }
+      ],
+      weeklyWaste: [
+        { day: 'Mon', wet: 14, dry: 6 },
+        { day: 'Tue', wet: 15, dry: 7 },
+        { day: 'Wed', wet: 13, dry: 7 },
+        { day: 'Thu', wet: 16, dry: 8 },
+        { day: 'Fri', wet: 15, dry: 7 },
+        { day: 'Sat', wet: 18, dry: 9 },
+        { day: 'Sun', wet: 17, dry: 8 }
+      ]
+    };
+
+    const wasteKnowledge = [
+      {
+        keys: ['vegetable', 'peel', 'fruit', 'food', 'leftover', 'tea', 'coconut', 'flower', 'sabzi', 'organic', 'wet'],
+        itemName: 'Wet / Organic Kitchen & Market Waste',
+        category: 'wet',
+        catLabel: 'Wet / Organic Waste',
+        binColor: 'Green Bin (Compost / Bio-Methanation)',
+        tip: 'Drain excess liquid and place in the Green Bin or home compost pit before 8:00 AM collection.',
+        dos: ['Use breathable liners or newspaper wrap', 'Segregate market vegetable trimmings separately'],
+        donts: ['Do not bag wet waste inside sealed plastic', 'Never mix glass, metal, or batteries']
+      },
+      {
+        keys: ['plastic', 'bottle', 'milk', 'pouch', 'paper', 'cardboard', 'glass', 'can', 'metal', 'dry', 'recyclable', 'wrapper'],
+        itemName: 'Dry / Recyclable Packaging & Paper',
+        category: 'dry',
+        catLabel: 'Dry / Recyclable Waste',
+        binColor: 'Blue Bin (Material Recovery Facility)',
+        tip: 'Rinse food residue from pouches/containers and keep dry for daily Blue Bin or Rampur drop-off.',
+        dos: ['Flatten cardboard boxes to save space', 'Rinse milk & oil pouches lightly'],
+        donts: ['Do not put food-soiled paper plates in dry bin', 'Avoid tossing syringes or sharp blades here']
+      },
+      {
+        keys: ['battery', 'charger', 'cable', 'phone', 'bulb', 'cfl', 'led', 'electronics', 'e-waste', 'wire', 'remote'],
+        itemName: 'E-Waste & Electrical Components',
+        category: 'ewaste',
+        catLabel: 'E-Waste',
+        binColor: 'Authorized E-Waste Booth (Rampur Chowk)',
+        tip: 'Drop off at Rampur Chowk E-Waste Booth or municipal collection drive rather than mixed street bins.',
+        dos: ['Tape exposed battery terminals if possible', 'Hand over to authorized e-waste recyclers'],
+        donts: ['Never burn wires or circuit boards', 'Do not crush lithium/dry cells in household bins']
+      },
+      {
+        keys: ['medicine', 'expire', 'syringe', 'paint', 'chemical', 'spray', 'sanitary', 'diaper', 'hazardous', 'pesticide'],
+        itemName: 'Domestic Hazardous / Biomedical Waste',
+        category: 'hazardous',
+        catLabel: 'Hazardous Waste',
+        binColor: 'Red / Wrapped Hazardous Bag',
+        tip: 'Wrap securely in thick paper/marked pouch so sanitation workers stay protected during handling.',
+        dos: ['Label or wrap sanitary/expired items securely', 'Keep paints, solvents & pesticides tightly sealed'],
+        donts: ['Never flush medicines or chemicals into drains', 'Do not mix with open market vegetable waste']
+      }
+    ];
+
+    const presets = [
+      { label: '🥬 Vegetable Peels', query: 'vegetable peels' },
+      { label: '🥛 Milk Pouch', query: 'milk pouch' },
+      { label: '🔋 Old Battery', query: 'battery' },
+      { label: '🔌 Phone Charger', query: 'charger' },
+      { label: '📦 Cardboard Box', query: 'cardboard' },
+      { label: '💊 Expired Medicine', query: 'medicine' }
+    ];
+
+    const i18n = {
+      en: {
+        appName: 'Project Swachh',
+        appSub: 'Badanpur & Sakti Nagar • Civic Sanitation',
+        citizenPortal: 'Citizen Portal',
+        authorityDash: 'Authority Dashboard',
+        ptsShort: 'Pts',
+        heroBadge: 'Ward 42 Live Civic Sanitation • Badanpur, Sakti Nagar & Rampur',
+        heroTitle: 'Cleaner Markets, Timely Pickups & Shared Civic Pride',
+        heroDesc: 'Classify household and market waste accurately, report overflowing bins or missed pickups with live tracking, earn Eco-Points, and coordinate rapid sanitation dispatch across Badanpur and Sakti Nagar.',
+        kpiClean: 'Colony Cleanliness Index',
+        kpiPickup: 'On-Time Morning Pickups',
+        kpiSeg: 'Source Segregation Rate',
+        kpiHotspots: 'Active Priority Hotspots',
+        qaClassify: 'Classify Waste',
+        qaClassifySub: 'Wet, Dry, E-Waste & Hazardous',
+        qaReport: 'Report Garbage',
+        qaReportSub: 'Geotagged photo complaint',
+        qaTrack: 'Track Complaint',
+        qaTrackSub: 'Live crew & cleanup status',
+        qaRewards: 'View Rewards',
+        qaRewardsSub: 'Eco-Points & local vouchers',
+        clsTitle: 'AI Waste Classifier',
+        clsSub: 'Search an item, select a sample photo, or upload an image (+15 Eco-Points per check)',
+        clsSearchLabel: 'Search Waste Item or Material',
+        clsBtn: 'Classify',
+        uploadLabel: 'Upload Waste Photo (Simulated Local Vision)',
+        uploadHint: 'JPG/PNG supported • Instant bin & safety advice',
+        choosePhoto: 'Choose Photo',
+        mapTitle: 'Badanpur & Sakti Nagar Hotspot Map',
+        mapSub: 'Click any pin to inspect bin fill levels or toggle the optimized collection route',
+        toggleRoute: 'Optimized Route: ON',
+        layerAll: 'All Pins',
+        layerCritical: 'Critical',
+        layerModerate: 'Moderate',
+        layerDropoff: 'Recycling Drop-Off',
+        cmpTitle: 'Report Garbage or Missed Pickup',
+        cmpSub: 'Geotagged submission earns +25 Eco-Points and alerts Ward 42 supervisors',
+        cmpLocLabel: 'Locality / Landmark (Badanpur & Sakti Nagar)',
+        cmpTypeLabel: 'Issue Category',
+        cmpPhotoLabel: 'Attach Site Photo',
+        cmpDescLabel: 'Details & Landmark Notes',
+        cmpSubmit: 'Submit Geotagged Complaint (+25 Pts)',
+        trkTitle: 'Live Complaint & Cleanup Tracker',
+        trkSub: 'Real-time stages: Submitted → Assigned → Crew En Route → Resolved',
+        rewTitle: 'Recycling Reward System & Colony Leaderboard',
+        rewSub: 'Earn Swachh Eco-Points for source segregation, valid reports, and recycling drop-offs',
+        logDropoff: 'Log Recycling Drop-Off',
+        badgesTitle: 'Earned Civic Badges',
+        lbTitle: 'Colony & Market Cleanliness Leaderboard',
+        authTriageTitle: 'Live Complaint Triage & Crew Dispatch',
+        authTriageSub: 'Assign collection vans and advance status—changes sync directly to Citizen Tracker',
+        routeOptTitle: 'Collection Route Optimizer',
+        routeOptSub: 'Prioritizes overflowing bins & market peak windows in Badanpur & Sakti Nagar',
+        reoptBtn: 'Re-Optimize Sequence',
+        analyticsTitle: '7-Day Waste Collection Analytics (Tonnes)'
+      },
+      hi: {
+        appName: 'प्रोजेक्ट स्वच्छ',
+        appSub: 'बदनपुर और शक्ति नगर • नागरिक स्वच्छता',
+        citizenPortal: 'नागरिक पोर्टल',
+        authorityDash: 'अधिकारी डैशबोर्ड',
+        ptsShort: 'अंक',
+        heroBadge: 'वार्ड 42 लाइव स्वच्छता • बदनपुर, शक्ति नगर और रामपुर',
+        heroTitle: 'साफ बाज़ार, समय पर कचरा उठाव और साझा नागरिक जिम्मेदारी',
+        heroDesc: 'घरेलू और बाज़ार कचरे को सही श्रेणी में बाँटें, ओवरफ्लो बिन या छूटे हुए उठाव की फोटो शिकायत दर्ज करें, ईको-पॉइंट्स कमाएँ और बदनपुर व शक्ति नगर में सफाई व्यवस्था तेज़ करें।',
+        kpiClean: 'कॉलोनी स्वच्छता सूचकांक',
+        kpiPickup: 'समय पर सुबह का उठाव',
+        kpiSeg: 'स्रोत पर कचरा पृथक्करण',
+        kpiHotspots: 'सक्रिय प्राथमिकता हॉटस्पॉट',
+        qaClassify: 'कचरा पहचानें',
+        qaClassifySub: 'गीला, सूखा, ई-कचरा और खतरनाक',
+        qaReport: 'कचरा शिकायत',
+        qaReportSub: 'जियोटैग फोटो शिकायत दर्ज करें',
+        qaTrack: 'शिकायत ट्रैक करें',
+        qaTrackSub: 'लाइव टीम व सफाई स्थिति',
+        qaRewards: 'रिवॉर्ड्स देखें',
+        qaRewardsSub: 'ईको-पॉइंट्स और स्थानीय वाउचर',
+        clsTitle: 'एआई कचरा वर्गीकरण (AI Waste Classifier)',
+        clsSub: 'वस्तु खोजें, नमूना चुनें या फोटो अपलोड करें (+15 ईको-अंक प्रति जाँच)',
+        clsSearchLabel: 'कचरे की वस्तु या सामग्री खोजें',
+        clsBtn: 'पहचानें',
+        uploadLabel: 'कचरे की फोटो अपलोड करें',
+        uploadHint: 'JPG/PNG समर्थित • तुरंत बिन और सुरक्षा सलाह',
+        choosePhoto: 'फोटो चुनें',
+        mapTitle: 'बदनपुर और शक्ति नगर हॉटस्पॉट मानचित्र',
+        mapSub: 'बिन भरने का स्तर देखने के लिए पिन दबाएँ या अनुकूलित रूट देखें',
+        toggleRoute: 'अनुकूलित रूट: चालू',
+        layerAll: 'सभी पिन',
+        layerCritical: 'गंभीर',
+        layerModerate: 'मध्यम',
+        layerDropoff: 'रीसाइक्लिंग केंद्र',
+        cmpTitle: 'कचरा या छूटे हुए उठाव की शिकायत करें',
+        cmpSub: 'जियोटैग शिकायत पर +25 ईको-अंक और वार्ड 42 टीम को सूचना',
+        cmpLocLabel: 'क्षेत्र / लैंडमार्क (बदनपुर और शक्ति नगर)',
+        cmpTypeLabel: 'समस्या का प्रकार',
+        cmpPhotoLabel: 'स्थल की फोटो जोड़ें',
+        cmpDescLabel: 'विवरण और स्थान संकेत',
+        cmpSubmit: 'जियोटैग शिकायत भेजें (+25 अंक)',
+        trkTitle: 'लाइव शिकायत और सफाई ट्रैकर',
+        trkSub: 'चरण: दर्ज → आवंटित → टीम रवाना → निस्तारित',
+        rewTitle: 'रीसाइक्लिंग रिवॉर्ड सिस्टम और कॉलोनी लीडरबोर्ड',
+        rewSub: 'कचरा पृथक्करण, सही शिकायत और रीसाइक्लिंग ड्रॉप-ऑफ पर ईको-अंक पाएँ',
+        logDropoff: 'रीसाइक्लिंग ड्रॉप-ऑफ दर्ज करें',
+        badgesTitle: 'अर्जित स्वच्छता बैज',
+        lbTitle: 'कॉलोनी और बाज़ार स्वच्छता लीडरबोर्ड',
+        authTriageTitle: 'लाइव शिकायत ट्राइएज और वाहन आवंटन',
+        authTriageSub: 'कचरा वाहन असाइन करें और स्थिति बदलें — नागरिक ट्रैकर तुरंत अपडेट होगा',
+        routeOptTitle: 'कचरा संग्रहण रूट ऑप्टिमाइज़र',
+        routeOptSub: 'बदनपुर और शक्ति नगर में भरे बिन व बाज़ार समय को प्राथमिकता',
+        reoptBtn: 'रूट क्रम पुनः तय करें',
+        analyticsTitle: '7-दिवसीय कचरा संग्रहण विश्लेषण (टन में)'
+      }
+    };
+
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
+      box.textContent = msg;
+      box.classList.add('show');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => box.classList.remove('show'), 3200);
+    }
+
+    function addPoints(delta, reason) {
+      state.points = Math.max(0, state.points + delta);
+      document.getElementById('headerPoints').textContent = state.points;
+      if (reason) showToast(`${delta > 0 ? '+' + delta : delta} Eco-Points • ${reason}`);
+    }
+
+    function jumpTo(id) {
+      if (state.view !== 'citizen') switchView('citizen');
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function switchView(mode) {
+      state.view = mode;
+      document.getElementById('tabCitizen').classList.toggle('active', mode === 'citizen');
+      document.getElementById('tabAuthority').classList.toggle('active', mode === 'authority');
+      document.getElementById('citizenView').style.display = mode === 'citizen' ? 'block' : 'none';
+      document.getElementById('authorityView').style.display = mode === 'authority' ? 'block' : 'none';
+      if (mode === 'authority') {
+        renderAuthorityComplaints();
+        renderRouteSequence();
+        renderWeeklyChart();
+      }
+    }
+
+    function toggleLanguage() {
+      state.lang = state.lang === 'en' ? 'hi' : 'en';
+      document.getElementById('langLabel').textContent = state.lang === 'en' ? 'हिंदी' : 'English';
+      applyTranslations();
+      renderMapPins();
+      renderSelectedPin();
+    }
+
+    function applyTranslations() {
+      const dict = i18n[state.lang];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+    }
+
+    function findCategory(query) {
+      const q = (query || '').toLowerCase().trim();
+      if (!q) return wasteKnowledge[0];
+      for (const entry of wasteKnowledge) {
+        if (entry.keys.some(k => q.includes(k))) return entry;
+      }
+      if (q.includes('bag') || q.includes('box') || q.includes('tin')) return wasteKnowledge[1];
+      return wasteKnowledge[0];
+    }
+
+    function renderPresets() {
+      const wrap = document.getElementById('presetChips');
+      wrap.innerHTML = presets.map((p, idx) =>
+        `<button type="button" class="chip ${idx === 0 ? 'active' : ''}" onclick="selectPreset('${p.query}', this)">${p.label}</button>`
+      ).join('');
+    }
+
+    function selectPreset(q, btnEl) {
+      document.querySelectorAll('#presetChips .chip').forEach(c => c.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      document.getElementById('wasteSearchInput').value = q;
+      renderClassifierResult(findCategory(q), q, true);
+    }
+
+    function classifyFromSearch(award = false) {
+      const val = document.getElementById('wasteSearchInput').value;
+      const cat = findCategory(val);
+      renderClassifierResult(cat, val || 'Vegetable Peels', award);
+    }
+
+    function handleWastePhotoUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      document.getElementById('uploadedFileName').textContent = `${file.name} (${Math.max(1, Math.round(file.size / 1024))} KB)`;
+      const cat = findCategory(file.name);
+      renderClassifierResult(cat, file.name, true);
+    }
+
+    function renderClassifierResult(entry, labelText, awardPts) {
+      if (awardPts) addPoints(15, `Waste classified: ${labelText}`);
+      const box = document.getElementById('classifierResult');
+      box.innerHTML = `
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
+          <div>
+            <span class="cat-badge cat-${entry.category}">${entry.catLabel}</span>
+            <div style="font-weight:800; font-size:15px; margin-top:6px;">${entry.itemName}</div>
+            <div style="font-size:12px; color:var(--slate-600);">Matched item: <strong>${labelText}</strong> • Bin: <strong>${entry.binColor}</strong></div>
+          </div>
+        </div>
+        <p style="font-size:13px; color:var(--slate-800); margin-top:10px; font-weight:600;">💡 ${entry.tip}</p>
+        <div class="do-dont-grid">
+          <div class="do-box">
+            <div style="font-weight:800; color:#166534; margin-bottom:4px;">✓ Do's</div>
+            <ul style="padding-left:16px;">${entry.dos.map(d => `<li>${d}</li>`).join('')}</ul>
+          </div>
+          <div class="dont-box">
+            <div style="font-weight:800; color:#991b1b; margin-bottom:4px;">✕ Don'ts</div>
+            <ul style="padding-left:16px;">${entry.donts.map(d => `<li>${d}</li>`).join('')}</ul>
+          </div>
+        </div>
+      `;
+    }
+
+    function setMapLayer(layer, btn) {
+      state.mapLayer = layer;
+      document.querySelectorAll('#mapSection .map-toolbar .chip').forEach(c => c.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderMapPins();
+    }
+
+    function toggleRouteOverlay() {
+      state.showRoute = !state.showRoute;
+      document.getElementById('routeSvg').style.opacity = state.showRoute ? '1' : '0';
+      document.getElementById('routeToggleBtn').innerHTML =
+        `🚛 <span>Optimized Route: ${state.showRoute ? 'ON' : 'OFF'}</span>`;
+      showToast(state.showRoute ? 'Optimized collection route displayed' : 'Collection route hidden');
+    }
+
+    function renderMapPins() {
+      const map = document.getElementById('hotspotMap');
+      map.querySelectorAll('.map-pin').forEach(p => p.remove());
+
+      const filtered = state.hotspots.filter(h => state.mapLayer === 'all' || h.layer === state.mapLayer || (state.mapLayer === 'moderate' && h.type === 'cleared'));
+      filtered.forEach(h => {
+        const pin = document.createElement('button');
+        pin.type = 'button';
+        pin.className = `map-pin pin-${h.type} ${state.selectedPinId === h.id ? 'selected' : ''}`;
+        pin.style.left = `${h.x}%`;
+        pin.style.top = `${h.y}%`;
+        pin.textContent = `${h.fill}%`;
+        pin.title = h.name;
+        pin.onclick = () => {
+          state.selectedPinId = h.id;
+          renderMapPins();
+          renderSelectedPin();
+        };
+        map.appendChild(pin);
+      });
+    }
+
+    function renderSelectedPin() {
+      const h = state.hotspots.find(x => x.id === state.selectedPinId) || state.hotspots[0];
+      const title = state.lang === 'hi' ? h.hiName : h.name;
+      const barColor = h.fill >= 80 ? 'var(--red-600)' : h.fill >= 55 ? 'var(--amber-600)' : 'var(--emerald-600)';
+      document.getElementById('selectedPinDetails').innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+          <strong style="font-size:14px;">${title}</strong>
+          <span style="font-size:12px; font-weight:700; color:var(--slate-700);">Pickup: ${h.pickupWindow}</span>
+        </div>
+        <p style="font-size:12.5px; color:var(--slate-600); margin-top:4px;">${h.note}</p>
+        <div style="display:flex; justify-content:space-between; font-size:11.5px; font-weight:700; margin-top:8px;">
+          <span>Bin Fill Level</span>
+          <span>${h.fill}%</span>
+        </div>
+        <div class="fill-bar"><span style="width:${h.fill}%; background:${barColor};"></span></div>
+      `;
+    }
+
+    function updateGeoTag() {
+      const loc = document.getElementById('cmpLocality').value;
+      const coords = {
+        'Sakti Nagar Sabzi Mandi — Gate 2': '23.1691° N, 79.9345° E',
+        'Badanpur Main Road — Near Transformer Chowk': '23.1678° N, 79.9362° E',
+        'Sakti Nagar Block A — Lane 4': '23.1704° N, 79.9328° E',
+        'Badanpur East — Near Community Hall': '23.1665° N, 79.9380° E',
+        'Rampur Chowk — E-Waste & Plastic Drop Point': '23.1642° N, 79.9351° E'
+      };
+      document.getElementById('geoTagDisplay').textContent =
+        `📍 GPS Tag: ${coords[loc] || '23.1684° N, 79.9339° E'} • ${loc}`;
+    }
+
+    function submitComplaint(e) {
+      e.preventDefault();
+      const loc = document.getElementById('cmpLocality').value;
+      const issue = document.getElementById('cmpIssueType').value;
+      const desc = document.getElementById('cmpDesc').value.trim();
+      const fileInput = document.getElementById('cmpPhotoInput');
+      const photoName = fileInput.files && fileInput.files[0] ? fileInput.files[0].name : 'citizen-site-photo.jpg';
+      const gpsText = document.getElementById('geoTagDisplay').textContent.replace('📍 GPS Tag: ', '').split(' •')[0];
+
+      const newId = 'SW-' + Math.floor(4100 + Math.random() * 890);
+      state.complaints.unshift({
+        id: newId,
+        locality: loc,
+        issue,
+        desc,
+        gps: gpsText,
+        status: 'Submitted',
+        crew: 'Pending Assignment',
+        eta: 'Triage < 20m',
+        beforeProof: `Photo attached (${photoName}) • ${desc}`,
+        afterProof: 'Awaiting crew dispatch & cleanup completion.',
+        authorityNote: 'Received by Ward 42 command desk; queued for supervisor assignment.'
+      });
+
+      document.getElementById('cmpDesc').value = '';
+      fileInput.value = '';
+      addPoints(25, `Complaint ${newId} logged`);
+      renderComplaints();
+      renderAuthorityComplaints();
+      updateHeroCounts();
+    }
+
+    function statusClass(status) {
+      if (status === 'Submitted') return 'st-submitted';
+      if (status === 'Assigned') return 'st-assigned';
+      if (status === 'Crew En Route') return 'st-enroute';
+      return 'st-resolved';
+    }
+
+    function stepIndex(status) {
+      return ['Submitted', 'Assigned', 'Crew En Route', 'Resolved'].indexOf(status);
+    }
+
+    function renderComplaints() {
+      const stages = ['Submitted', 'Assigned', 'Crew En Route', 'Resolved'];
+      const wrap = document.getElementById('complaintList');
+      wrap.innerHTML = state.complaints.map(c => {
+        const curIdx = stepIndex(c.status);
+        return `
+          <div class="complaint-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+              <div>
+                <strong style="font-size:13.5px;">#${c.id} • ${c.locality}</strong>
+                <div style="font-size:12px; color:var(--slate-600);">${c.issue} • <span style="font-family:monospace;">${c.gps}</span></div>
+              </div>
+              <span class="status-pill ${statusClass(c.status)}">${c.status}</span>
+            </div>
+
+            <div class="timeline">
+              ${stages.map((st, idx) => `<div class="tl-step ${idx <= curIdx ? 'done' : ''}">${st}</div>`).join('')}
+            </div>
+
+            <div style="font-size:12px; color:var(--slate-700);">
+              <strong>Crew:</strong> ${c.crew} • <strong>ETA/Status:</strong> ${c.eta}
+            </div>
+            <div style="font-size:12px; color:var(--emerald-900); background:var(--emerald-50); padding:7px 10px; border-radius:8px; margin-top:8px;">
+              <strong>Authority Update:</strong> ${c.authorityNote}
+            </div>
+
+            <div class="proof-row">
+              <div class="proof-box">
+                <div style="font-weight:800; color:var(--red-600);">Before Cleanup</div>
+                <div>${c.beforeProof}</div>
+              </div>
+              <div class="proof-box">
+                <div style="font-weight:800; color:var(--emerald-700);">After Cleanup</div>
+                <div>${c.afterProof}</div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderAuthorityComplaints() {
+      const wrap = document.getElementById('authorityComplaintList');
+      wrap.innerHTML = state.complaints.map(c => `
+        <div class="complaint-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+            <div>
+              <strong>#${c.id} — ${c.locality}</strong>
+              <div style="font-size:12px; color:var(--slate-600);">${c.issue}: ${c.desc}</div>
+            </div>
+            <span class="status-pill ${statusClass(c.status)}">${c.status}</span>
+          </div>
+
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px;">
+            <div>
+              <label style="font-size:11px;">Assign Crew</label>
+              <select onchange="assignCrew('${c.id}', this.value)">
+                <option ${c.crew === 'Swachh Van #MP20-G14' ? 'selected' : ''}>Swachh Van #MP20-G14</option>
+                <option ${c.crew === 'Tipper #MP20-T03' ? 'selected' : ''}>Tipper #MP20-T03</option>
+                <option ${c.crew === 'E-Waste & Sweeper Unit #07' ? 'selected' : ''}>E-Waste &amp; Sweeper Unit #07</option>
+              </select>
+            </div>
+            <div>
+              <label style="font-size:11px;">Update Workflow Stage</label>
+              <select onchange="updateComplaintStatus('${c.id}', this.value)">
+                <option ${c.status === 'Submitted' ? 'selected' : ''}>Submitted</option>
+                <option ${c.status === 'Assigned' ? 'selected' : ''}>Assigned</option>
+                <option ${c.status === 'Crew En Route' ? 'selected' : ''}>Crew En Route</option>
+                <option ${c.status === 'Resolved' ? 'selected' : ''}>Resolved</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function assignCrew(id, crewName) {
+      const item = state.complaints.find(x => x.id === id);
+      if (!item) return;
+      item.crew = crewName;
+      if (item.status === 'Submitted') item.status = 'Assigned';
+      item.authorityNote = `Assigned to ${crewName} for immediate dispatch.`;
+      renderComplaints();
+      renderAuthorityComplaints();
+      showToast(`${id} assigned to ${crewName}`);
+    }
+
+    function updateComplaintStatus(id, nextStatus) {
+      const item = state.complaints.find(x => x.id === id);
+      if (!item) return;
+      item.status = nextStatus;
+      if (nextStatus === 'Crew En Route') {
+        item.eta = '12 mins';
+        item.authorityNote = `${item.crew} is en route to ${item.locality}.`;
+      } else if (nextStatus === 'Resolved') {
+        item.eta = 'Completed';
+        item.afterProof = `Cleaned & verified by ${item.crew} • Hotspot cleared.`;
+        item.authorityNote = `Resolved and verified by Ward 42 sanitation team.`;
+        addPoints(20, `Hotspot ${id} resolved`);
+      }
+      renderComplaints();
+      renderAuthorityComplaints();
+      updateHeroCounts();
+      showToast(`${id} marked as ${nextStatus}`);
+    }
+
+    function reoptimizeRoute() {
+      state.routeStops.reverse();
+      const saved = 38 + Math.floor(Math.random() * 9);
+      document.getElementById('routeTimeSaved').textContent = `${saved} mins`;
+      renderRouteSequence();
+      showToast('Collection sequence re-optimized for live fill levels');
+    }
+
+    function renderRouteSequence() {
+      document.getElementById('routeSequenceList').innerHTML = state.routeStops.map(s => `
+        <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 10px; border:1px solid var(--slate-200); border-radius:8px; margin-bottom:7px; font-size:12.5px;">
+          <div><strong>Stop ${s.stop}:</strong> ${s.loc}</div>
+          <div style="font-weight:700; color:var(--emerald-800);">${s.window} • ${s.priority}</div>
+        </div>
+      `).join('');
+    }
+
+    function renderWeeklyChart() {
+      const maxTotal = Math.max(...state.weeklyWaste.map(d => d.wet + d.dry));
+      document.getElementById('wasteBarChart').innerHTML = state.weeklyWaste.map(d => {
+        const total = d.wet + d.dry;
+        const heightPct = Math.round((total / maxTotal) * 115);
+        const wetPct = Math.round((d.wet / total) * heightPct);
+        const dryPct = Math.max(8, heightPct - wetPct);
+        return `
+          <div class="bar-col" title="${d.day}: ${d.wet}T Wet, ${d.dry}T Dry">
+            <div style="font-size:10.5px; font-weight:700; color:var(--slate-700);">${total}T</div>
+            <div class="bar-stack">
+              <div class="bar-dry" style="height:${dryPct}px;"></div>
+              <div class="bar-wet" style="height:${wetPct}px;"></div>
+            </div>
+            <div class="bar-day">${d.day}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function logRecyclingDropoff() {
+      addPoints(30, 'Verified drop-off at Rampur Chowk Booth');
+      if (!state.badges.includes('♻ Rampur Drop-Off Champion')) {
+        state.badges.push('♻ Rampur Drop-Off Champion');
+        renderBadges();
+      }
+      state.leaderboard[0].pts += 30;
+      renderLeaderboard();
+    }
+
+    function redeemReward(cost, title) {
+      if (state.points < cost) {
+        showToast(`Need ${cost - state.points} more Eco-Points for ${title}`);
+        return;
+      }
+      addPoints(-cost, `Redeemed ${title}`);
+      const code = 'SWCH-' + Math.random().toString(36).substring(2, 7).toUpperCase();
+      state.redeemedVouchers.unshift(`${title} — Code: ${code}`);
+      renderRedeemedCodes();
+    }
+
+    function renderRedeemedCodes() {
+      const box = document.getElementById('redeemedCodesBox');
+      if (!state.redeemedVouchers.length) {
+        box.innerHTML = '';
+        return;
+      }
+      box.innerHTML = `<strong>Active Vouchers:</strong><ul style="padding-left:18px; margin-top:4px;">${
+        state.redeemedVouchers.map(v => `<li>${v}</li>`).join('')
+      }</ul>`;
+    }
+
+    function renderBadges() {
+      document.getElementById('badgesContainer').innerHTML = state.badges.map(b =>
+        `<span class="badge-item">${b}</span>`
+      ).join('');
+    }
+
+    function renderLeaderboard() {
+      document.getElementById('leaderboardBody').innerHTML = state.leaderboard.map(row => `
+        <tr>
+          <td><strong>${row.rank}</strong></td>
+          <td>${row.name}</td>
+          <td>${row.seg}</td>
+          <td><strong>${row.pts}</strong></td>
+        </tr>
+      `).join('');
+    }
+
+    function updateHeroCounts() {
+      const openCount = state.complaints.filter(c => c.status !== 'Resolved').length;
+      document.getElementById('kpiActiveHotspots').textContent = String(openCount);
+    }
+
+    // Initialize App
+    renderPresets();
+    renderClassifierResult(wasteKnowledge[0], 'vegetable peels', false);
+    renderMapPins();
+    renderSelectedPin();
+    updateGeoTag();
+    renderComplaints();
+    renderBadges();
+    renderLeaderboard();
+    updateHeroCounts();
+  </script>
+</body>
+</html>
